@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한 바 퀴 - 대한민국 핫플레이스·테마·축제 여행 코스</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 상단 헤더 & 네비게이션 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="brand-logo" id="logoBtn" title="메인으로 돌아가기">한 바 퀴</h1>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <button type="button" class="nav-tab" data-category="destination">여행지</button>
+        <button type="button" class="nav-tab" data-category="theme">테마</button>
+        <button type="button" class="nav-tab" data-category="festival">축제/공연/행사</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 1. 메인 화면 ==================== -->
+  <main id="mainView" class="container view-section active">
+    <!-- 시즌 추천 코스 캐러셀 (5개 슬라이드) -->
+    <section class="season-section" aria-label="시즌 추천 코스">
+      <div class="season-banner">
+        <span class="badge-season">시즌 추천</span>
+        <button type="button" class="slider-arrow left" id="seasonPrev" aria-label="이전 추천 코스">&#8592;</button>
+        <div class="season-content" id="seasonContent"></div>
+        <button type="button" class="slider-arrow right" id="seasonNext" aria-label="다음 추천 코스">&#8594;</button>
+        <div class="season-dots" id="seasonDots"></div>
+      </div>
+    </section>
+
+    <!-- 하단 2단 그리드: 좌측 달력 / 우측 여행소식 + 이벤트 -->
+    <section class="main-bottom-grid">
+      <!-- 좌측: 달력 -->
+      <div class="calendar-box card-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">달력</h2>
+          <div class="calendar-controls">
+            <button type="button" id="prevMonthBtn" class="mini-btn" aria-label="이전 달">&lt;</button>
+            <span id="calendarMonthLabel" class="month-label">2026년 12월</span>
+            <button type="button" id="nextMonthBtn" class="mini-btn" aria-label="다음 달">&gt;</button>
+          </div>
+        </div>
+        <p class="panel-sub">날짜를 클릭하면 해당 일자의 축제/공연/행사 코스를 모아볼 수 있습니다.</p>
+        <div class="calendar-grid">
+          <div class="cal-day-name sun">일</div>
+          <div class="cal-day-name">월</div>
+          <div class="cal-day-name">화</div>
+          <div class="cal-day-name">수</div>
+          <div class="cal-day-name">목</div>
+          <div class="cal-day-name">금</div>
+          <div class="cal-day-name sat">토</div>
+        </div>
+        <div class="calendar-dates" id="calendarDates"></div>
+      </div>
+
+      <!-- 우측: 여행소식 (10개 슬라이드) & 이벤트 슬라이드 -->
+      <div class="right-column">
+        <div class="news-box card-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">여행소식</h2>
+            <span class="page-indicator" id="newsIndicator">1 / 10</span>
+          </div>
+          <div class="news-slider">
+            <button type="button" class="box-arrow" id="newsPrev" aria-label="이전 소식">&#8592;</button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="news-card" id="newsCard">
+              <span class="news-source" id="newsSource">한국관광공사</span>
+              <h3 class="news-headline" id="newsTitle">뉴스 제목</h3>
+              <span class="news-date" id="newsDate">2026.12.04</span>
+            </a>
+            <button type="button" class="box-arrow" id="newsNext" aria-label="다음 소식">&#8594;</button>
+          </div>
+        </div>
+
+        <div class="event-box card-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">이벤트</h2>
+            <span class="page-indicator" id="eventIndicator">1 / 5</span>
+          </div>
+          <div class="event-slider">
+            <button type="button" class="box-arrow" id="eventPrev" aria-label="이전 이벤트">&#8592;</button>
+            <div class="event-card" id="eventCard" role="button" tabindex="0"></div>
+            <button type="button" class="box-arrow" id="eventNext" aria-label="다음 이벤트">&#8594;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 2. 카테고리 목록 화면 ==================== -->
+  <section id="listView" class="container view-section" aria-label="여행 코스 목록">
+    <div class="list-top-bar">
+      <div class="list-title-wrap">
+        <button type="button" class="back-home-btn" id="backHomeBtn">&#8592; 메인으로</button>
+        <h2 id="listCategoryTitle" class="category-heading">축제/공연/행사</h2>
+        <span id="activeFilterBadge" class="filter-badge hidden"></span>
+      </div>
+    </div>
+
+    <div class="list-layout">
+      <div class="list-main-area">
+        <div class="list-meta-bar">
+          <div class="total-count">총 <strong id="totalCourseCount">100</strong>건</div>
+          <div class="sort-controls">
+            <button type="button" class="sort-btn active" data-sort="latest">최신순</button>
+            <span class="divider">|</span>
+            <button type="button" class="sort-btn" data-sort="popular">인기순</button>
+          </div>
+        </div>
+
+        <div id="courseListContainer" class="course-list"></div>
+        <nav class="pagination" id="pagination" aria-label="페이지 이동"></nav>
+      </div>
+
+      <aside class="tag-sidebar card-panel" aria-label="지역 및 키워드 해시태그 필터">
+        <div class="tag-group">
+          <h3 class="tag-group-title">지역별 필터</h3>
+          <div class="tag-cloud" id="regionTagCloud"></div>
+        </div>
+        <hr class="tag-divider" />
+        <div class="tag-group">
+          <h3 class="tag-group-title">테마·키워드 해시태그</h3>
+          <div class="tag-cloud" id="keywordTagCloud"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 코스 상세 & 경로 동선 모달 ==================== -->
+  <div id="detailModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-window">
+      <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="닫기">&#10005;</button>
+      <div id="detailContent" class="detail-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
